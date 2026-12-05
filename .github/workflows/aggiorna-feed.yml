@@ -23,8 +23,10 @@ jobs:
 
       - name: Scarica il feed da Shopify
         run: |
-          curl -fsSL --retry 3 --retry-delay 10 \
-            -A "Mozilla/5.0 (RaninFeedBot; +https://ranincornici.com)" \
+          curl -fsSL --retry 3 --retry-delay 20 --retry-all-errors --compressed \
+            -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" \
+            -H "Accept: text/html,application/xhtml+xml,text/csv;q=0.9,*/*;q=0.8" \
+            -H "Accept-Language: it-IT,it;q=0.9" \
             "https://ranincornici.com/collections/all?view=chatgpt-feed" -o nuovo.csv
           # toglie righe vuote e spazi finali
           sed -i -e 's/[[:space:]]*$//' -e '/^$/d' nuovo.csv
